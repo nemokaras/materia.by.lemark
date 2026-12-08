@@ -196,6 +196,39 @@
   letter-spacing: .04em;
   white-space: nowrap;
 }
+
+/* Выпадающие подменю «Услуги» и «О компании» */
+.nav-drop {
+  position: absolute;
+  top: calc(100% + 20px);
+  left: -18px;
+  min-width: 250px;
+  padding: 10px 0;
+  background: var(--paper);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity .25s var(--ease), transform .3s var(--ease), visibility .25s;
+  z-index: 10;
+}
+.nav-drop::before { content: ""; position: absolute; left: 0; right: 0; top: -21px; height: 21px; }
+.nav__item--has-drop:hover .nav-drop,
+.nav__item--has-drop:focus-within .nav-drop,
+.nav__item--has-drop.is-open .nav-drop {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.nav-drop a {
+  display: block;
+  padding: 9px 22px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  transition: color .2s, background-color .2s, padding-left .2s;
+}
+.nav-drop a:hover { color: var(--accent); background: var(--bg-2); padding-left: 26px; }
 .mega__promo {
   position: relative;
   min-height: 220px;
@@ -833,6 +866,9 @@ html.js .intro { display: block; }
 .footer__legal { display: flex; flex-wrap: wrap; gap: 22px; }
 .footer__legal a { color: rgba(255, 255, 255, .65); transition: color .2s; }
 .footer__legal a:hover { color: #fff; }
+.footer__social { display: flex; gap: 18px; margin-top: 18px; }
+.footer__social a { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .55); transition: color .2s; }
+.footer__social a:hover { color: #fff; }
 .footer-top {
   display: grid;
   grid-template-columns: 1.3fr .9fr .7fr .7fr .9fr;

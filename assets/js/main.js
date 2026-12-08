@@ -51,13 +51,13 @@
 
   /* Мега-меню: клик для клавиатуры и тач-устройств */
   function closeMega() {
-    $$('.nav__item--has-mega').forEach(function (i) {
+    $$('.nav__item--has-mega, .nav__item--has-drop').forEach(function (i) {
       i.classList.remove('is-open');
       var b = $('.nav__link', i);
       if (b) b.setAttribute('aria-expanded', 'false');
     });
   }
-  $$('.nav__item--has-mega > .nav__link').forEach(function (btn) {
+  $$('.nav__item--has-mega > .nav__link, .nav__item--has-drop > .nav__link').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.preventDefault();
       var item = btn.parentElement;
@@ -70,7 +70,7 @@
     });
   });
   document.addEventListener('click', function (e) {
-    if (!e.target.closest('.nav__item--has-mega')) closeMega();
+    if (!e.target.closest('.nav__item--has-mega, .nav__item--has-drop')) closeMega();
   });
 
   /* ---------- Мобильное меню ---------- */
@@ -245,6 +245,12 @@
   /* ---------- Делегирование: запрос цены ---------- */
 
   document.addEventListener('click', function (e) {
+    var soon = e.target.closest('[data-soon]');
+    if (soon) {
+      e.preventDefault();
+      toast('Ссылка появится в следующей версии сайта');
+      return;
+    }
     var quote = e.target.closest('[data-quote-id]');
     if (quote) {
       e.preventDefault();

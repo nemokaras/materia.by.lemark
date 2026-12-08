@@ -102,8 +102,28 @@
               '</a>' +
             '</div>' +
           '</div>' +
-          '<div class="nav__item"><a class="nav__link" href="services.html">Услуги</a></div>' +
-          '<div class="nav__item"><a class="nav__link" href="about.html">О компании</a></div>' +
+          '<div class="nav__item nav__item--has-drop">' +
+            '<button class="nav__link" type="button" aria-expanded="false">Услуги' + ICON.chevron + '</button>' +
+            '<div class="nav-drop">' +
+              '<a href="services.html">Распил</a>' +
+              '<a href="services.html">Присадка</a>' +
+              '<a href="services.html">Нанесение защитной плёнки</a>' +
+              '<a href="services.html">Кромление</a>' +
+              '<a href="services.html">Ламинирование</a>' +
+              '<a href="services.html">Покраска ГСП и СМЛ</a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="nav__item nav__item--has-drop">' +
+            '<button class="nav__link" type="button" aria-expanded="false">О компании' + ICON.chevron + '</button>' +
+            '<div class="nav-drop">' +
+              '<a href="about.html">О нас</a>' +
+              '<a href="about.html">Наша команда</a>' +
+              '<a href="about.html">Сертификаты</a>' +
+              '<a href="contacts.html">Доставка и оплата</a>' +
+              '<a href="about.html">Портфолио</a>' +
+              '<a href="contacts.html">Вакансии</a>' +
+            '</div>' +
+          '</div>' +
           '<div class="nav__item"><a class="nav__link" href="blog.html">Блог</a></div>' +
           '<div class="nav__item"><a class="nav__link" href="contacts.html">Контакты</a></div>' +
         '</nav>' +
@@ -202,6 +222,11 @@
           '<p>Материалы для мебели и строительства: фасадные полотна, столешницы, HPL, кромка ABS и решения для строительных проектов.</p>' +
           '<a class="footer__phone" href="tel:' + phoneHref + '">' + phone + '</a>' +
           '<a class="footer__mail" href="mailto:' + email + '">' + email + '</a>' +
+          '<div class="footer__social">' +
+            '<a href="#" data-soon aria-label="ВКонтакте">ВК</a>' +
+            '<a href="#" data-soon aria-label="Telegram">Telegram</a>' +
+            '<a href="#" data-soon aria-label="WhatsApp">WhatsApp</a>' +
+          '</div>' +
         '</div>' +
         '<div>' +
           '<p class="footer__title">Каталог</p>' +

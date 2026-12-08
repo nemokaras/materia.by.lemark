@@ -307,6 +307,12 @@
 }
 .catalog-card__list li::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, .45); flex: none; }
 .catalog-card__bottom { width: 100%; }
+.catalog-card__cover { position: absolute; inset: 0; z-index: 0; }
+.catalog-card__top { z-index: 1; }
+.catalog-card__bottom { position: relative; z-index: 1; }
+.catalog-card__title { display: inline-block; }
+.catalog-card__list a { color: inherit; transition: color .2s; }
+.catalog-card__list a:hover { color: #fff; }
 
 /* ---------- Бегущая строка ---------- */
 

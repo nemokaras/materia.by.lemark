@@ -29,12 +29,13 @@
     thickness: [],
     size: [],
     sides: [],
+    features: [],
     sort: 'default',
     visible: 12
   };
 
   var params = new URLSearchParams(window.location.search);
-  ['collection', 'surface', 'emboss', 'color', 'thickness', 'size', 'sides'].forEach(function (key) {
+  ['collection', 'surface', 'emboss', 'color', 'thickness', 'size', 'sides', 'features'].forEach(function (key) {
     var raw = params.get(key);
     if (!raw) return;
     var value = raw;
@@ -51,7 +52,8 @@
     { key: 'color', title: 'Цветовая группа', type: 'color' },
     { key: 'thickness', title: 'Толщина', type: 'unit' },
     { key: 'size', title: 'Формат листа', type: 'plain' },
-    { key: 'sides', title: 'Сторонность', type: 'plain' }
+    { key: 'sides', title: 'Сторонность', type: 'plain' },
+    { key: 'features', title: 'Преимущества', type: 'plain' }
   ];
 
   function unique(key) {
@@ -61,6 +63,22 @@
       if (out.indexOf(v) === -1) out.push(v);
     });
     return out;
+  }
+
+  function facetValues(facet) {
+    if (facet.key !== 'features') return unique(facet.key);
+    var out = [];
+    DECORS.forEach(function (d) {
+      (d.features || []).forEach(function (f) { if (out.indexOf(f) === -1) out.push(f); });
+    });
+    return out;
+  }
+
+  function facetCount(facet, value) {
+    if (facet.key === 'features') {
+      return DECORS.filter(function (d) { return (d.features || []).indexOf(value) !== -1; }).length;
+    }
+    return countBy(facet.key, value);
   }
 
   function countBy(key, value) {
@@ -80,7 +98,7 @@
     '</div>';
 
     FACETS.forEach(function (facet) {
-      var values = unique(facet.key);
+      var values = facetValues(facet);
       var open = facet.key === 'collection' || facet.key === 'surface';
       html += '<details class="filter-group"' + (open ? ' open' : '') + '>' +
         '<summary>' + facet.title + '</summary>' +
@@ -94,7 +112,7 @@
           '<input type="checkbox" data-filter="' + facet.key + '" value="' + value + '"' + (state[facet.key].indexOf(value) !== -1 ? ' checked' : '') + '>' +
           '<span class="opt__box"></span>' +
           '<span>' + label + '</span>' +
-          '<span class="opt__count">' + countBy(facet.key, value) + '</span>' +
+          '<span class="opt__count">' + facetCount(facet, value) + '</span>' +
         '</label>';
       });
 
@@ -125,6 +143,7 @@
     }
     if (state.thickness.length && state.thickness.indexOf(String(d.thickness)) === -1) return false;
     if (state.size.length && state.size.indexOf(String(d.size)) === -1) return false;
+    if (state.features.length && !(d.features || []).some(function (f) { return state.features.indexOf(f) !== -1; })) return false;
     return true;
   }
 
