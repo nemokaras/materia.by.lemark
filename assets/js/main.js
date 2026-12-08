@@ -546,6 +546,56 @@
     }
   }
 
+  /* ---------- Счётчики цифр ---------- */
+
+  (function initCounters() {
+    var els = $$('[data-count]');
+    if (!els.length) return;
+
+    var format = function (n) { return Math.round(n).toLocaleString('ru-RU'); };
+
+    var animate = function (el) {
+      var target = parseFloat(el.getAttribute('data-count'));
+      if (isNaN(target)) return;
+      if (reduced) { el.textContent = format(target); return; }
+      var duration = 1600;
+      var start = null;
+      var step = function (ts) {
+        if (!start) start = ts;
+        var p = Math.min(1, (ts - start) / duration);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = format(target * eased);
+        if (p < 1) window.requestAnimationFrame(step);
+        else el.textContent = format(target);
+      };
+      window.requestAnimationFrame(step);
+    };
+
+    els.forEach(function (el) { if (!reduced) el.textContent = "0"; });
+
+    if (!("IntersectionObserver" in window) || reduced) { els.forEach(animate); return; }
+
+    /* Наблюдаем за секциями, а не за самими цифрами: элементы внутри
+       раскрывающихся блоков (clip-path) иначе не считаются видимыми. */
+    var groups = new Map();
+    els.forEach(function (el) {
+      var host = el.closest(".hero, .statement, section") || document.body;
+      if (!groups.has(host)) groups.set(host, []);
+      groups.get(host).push(el);
+    });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        (groups.get(entry.target) || []).forEach(animate);
+        groups.delete(entry.target);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.15 });
+
+    groups.forEach(function (_, host) { io.observe(host); });
+  })();
+
   /* ---------- Активный пункт меню ---------- */
 
   var page = window.location.pathname.split('/').pop() || 'index.html';
