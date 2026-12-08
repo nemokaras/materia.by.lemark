@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Готовые фасады — конструктор | MATERIA BY LEMARK</title>
+  <meta name="description" content="Соберите готовый фасад: коллекция и декор MATERIA, размеры, кромка ABS. Запросите расчёт по вашему размеру.">
+  <meta name="theme-color" content="#f7f5f2">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/catalog.css">
+  <link rel="stylesheet" href="assets/css/product.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main id="main">
+    <section class="page-intro">
+      <div class="container">
+        <div class="page-intro__top">
+          <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a><span>/</span><a href="catalog.html">Каталог</a><span>/</span><span>Готовые фасады</span>
+          </nav>
+          <span class="mono" style="color:var(--muted)">Кромка ABS в тон · точность 0,2 мм</span>
+        </div>
+        <div class="page-intro__grid">
+          <h1 class="h1">Готовые фасады — <em style="font-style:normal;color:var(--accent)">конструктор</em></h1>
+          <div class="page-intro__side">
+            <p>Выберите коллекцию и декор, укажите размер полотна и кромку. Мы раскроим, оклеим и присадим детали под ваши размеры.</p>
+            <a class="link-arrow" href="catalog.html">Все декоры
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M9 5h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="constructor">
+          <div class="constructor__form">
+            <div class="field">
+              <label for="cCollection">Коллекция</label>
+              <select id="cCollection"></select>
+            </div>
+            <div class="field">
+              <label for="cDecor">Декор</label>
+              <select id="cDecor"></select>
+            </div>
+            <div class="constructor__row">
+              <div class="field">
+                <label for="cWidth">Ширина, мм</label>
+                <input id="cWidth" type="number" value="600" min="100" max="2800" step="1">
+              </div>
+              <div class="field">
+                <label for="cHeight">Высота, мм</label>
+                <input id="cHeight" type="number" value="720" min="100" max="1220" step="1">
+              </div>
+            </div>
+            <div class="constructor__row">
+              <div class="field">
+                <label for="cQty">Количество, шт</label>
+                <input id="cQty" type="number" value="1" min="1" step="1">
+              </div>
+              <div class="field">
+                <label for="cEdge">Кромка</label>
+                <select id="cEdge">
+                  <option>ABS в тон</option>
+                  <option>Без кромки</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn" type="button" id="cQuote" data-open-quote>Запросить расчёт
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M9 5h10v10"/></svg>
+            </button>
+          </div>
+
+          <aside class="constructor__preview">
+            <div class="constructor__swatch"><img id="cSwatch" src="" alt=""></div>
+            <div class="constructor__summary">
+              <span class="mono">Ваш фасад</span>
+              <strong id="cName">—</strong>
+              <dl>
+                <div><dt>Коллекция</dt><dd id="cCollectionOut">—</dd></div>
+                <div><dt>Толщина</dt><dd id="cThicknessOut">—</dd></div>
+                <div><dt>Размер</dt><dd id="cSizeOut">—</dd></div>
+                <div><dt>Площадь</dt><dd id="cAreaOut">—</dd></div>
+                <div><dt>Кромка</dt><dd id="cEdgeOut">ABS в тон</dd></div>
+              </dl>
+              <p>Точная цена и сроки — после проверки размеров. Толщина полотна 16 или 18 мм, формат листа 2800 × 1220 мм.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+  <div id="mobileNavMount"></div>
+  <div id="overlayMount"></div>
+
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/facades.js" defer></script>
+</body>
+</html>

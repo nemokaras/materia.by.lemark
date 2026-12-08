@@ -296,3 +296,47 @@
 .notfound h1 { margin-top: 12px; font-size: clamp(2rem, 4vw, 3.6rem); }
 .notfound p { margin: 14px auto 0; max-width: 42ch; color: var(--muted); font-size: 15px; }
 .notfound .btn { margin-top: 26px; }
+
+/* ---------- Команда, портфолио, вакансии ---------- */
+.team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.team-card { border: 1px solid var(--line); background: var(--paper); padding: 24px; }
+.team-card__avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--bg-2); display: grid; place-items: center; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--muted); margin-bottom: 18px; }
+.team-card strong { display: block; font-size: 16px; font-weight: 500; }
+.team-card span { display: block; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+.portfolio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.portfolio-card { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-2); color: #fff; display: flex; align-items: flex-end; padding: 18px; }
+.portfolio-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.portfolio-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,9,8,0) 42%, rgba(10,9,8,.72) 100%); }
+.portfolio-card:hover img { transform: scale(1.04); }
+.portfolio-card span { position: relative; z-index: 1; }
+.portfolio-card strong { display: block; font-size: 16px; font-weight: 500; }
+.portfolio-card small { display: block; margin-top: 4px; font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.66); }
+.vacancy-band { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; border-top: 1px solid var(--line); padding-top: clamp(26px, 3vw, 44px); }
+.vacancy-band__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- Конструктор фасадов ---------- */
+.constructor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: clamp(22px, 3vw, 54px); align-items: start; }
+.constructor__form { display: grid; gap: 16px; max-width: 560px; }
+.constructor__row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.constructor__preview { position: sticky; top: calc(var(--header-h) + 24px); border: 1px solid var(--line); background: var(--paper); }
+.constructor__swatch { aspect-ratio: 4 / 3; background: var(--bg-2); overflow: hidden; }
+.constructor__swatch img { width: 100%; height: 100%; object-fit: cover; }
+.constructor__summary { padding: 24px; }
+.constructor__summary strong { display: block; font-family: var(--display); font-size: clamp(1.4rem, 2vw, 2rem); font-weight: 500; letter-spacing: -.03em; margin-top: 8px; }
+.constructor__summary dl { display: grid; gap: 10px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.constructor__summary dl div { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; }
+.constructor__summary dt { color: var(--muted); }
+.constructor__summary dd { margin: 0; text-align: right; }
+.constructor__summary p { margin-top: 18px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+@media (max-width: 1024px) {
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vacancy-band { flex-direction: column; align-items: flex-start; }
+  .constructor { grid-template-columns: 1fr; }
+  .constructor__preview { position: static; }
+}
+@media (max-width: 720px) {
+  .team-grid, .portfolio-grid { grid-template-columns: 1fr; }
+  .constructor__row { grid-template-columns: 1fr; }
+}

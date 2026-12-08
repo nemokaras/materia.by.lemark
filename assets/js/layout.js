@@ -41,7 +41,7 @@
     '</div>' +
     '<div class="header-bar">' +
       '<div class="container header-inner">' +
-        '<a class="brand" href="index.html" aria-label="MATERIA BY LEMARK — на главную">' +
+        '<a class="brand" href="index.html">' +
           '<span class="brand__name">MATERIA</span>' +
           '<span class="brand__sub">BY LEMARK</span>' +
         '</a>' +
@@ -58,7 +58,7 @@
                   '<a href="catalog.html?collection=PANEL-X">PANEL X · камень</a>' +
                   '<a href="catalog.html?collection=PETG">PETG · глянец</a>' +
                   '<a href="catalog.html?collection=ASA">ASA · кашемир</a>' +
-                  '<a href="catalog.html?category=gotovye">Готовые фасады <small>24</small></a>' +
+                  '<a href="facades.html">Готовые фасады <small>24</small></a>' +
                   '<a href="catalog.html?category=stoleshnicy">Столешницы из ДСП</a>' +
                   '<a href="catalog.html?category=kromka">Кромка ABS <small>180</small></a>' +
                 '</div>' +
@@ -117,11 +117,11 @@
             '<button class="nav__link" type="button" aria-expanded="false">О компании' + ICON.chevron + '</button>' +
             '<div class="nav-drop">' +
               '<a href="about.html">О нас</a>' +
-              '<a href="about.html">Наша команда</a>' +
-              '<a href="about.html">Сертификаты</a>' +
-              '<a href="contacts.html">Доставка и оплата</a>' +
-              '<a href="about.html">Портфолио</a>' +
-              '<a href="contacts.html">Вакансии</a>' +
+              '<a href="about.html#team">Наша команда</a>' +
+              '<a href="about.html#certificates">Сертификаты</a>' +
+              '<a href="delivery.html">Доставка и оплата</a>' +
+              '<a href="about.html#portfolio">Портфолио</a>' +
+              '<a href="about.html#vacancies">Вакансии</a>' +
             '</div>' +
           '</div>' +
           '<div class="nav__item"><a class="nav__link" href="blog.html">Блог</a></div>' +
@@ -218,7 +218,7 @@
     '<div class="container">' +
       '<div class="footer__grid">' +
         '<div class="footer__brand">' +
-          '<a class="brand" href="index.html" aria-label="MATERIA BY LEMARK"><span class="brand__name">MATERIA</span><span class="brand__sub">BY LEMARK</span></a>' +
+          '<a class="brand" href="index.html"><span class="brand__name">MATERIA</span><span class="brand__sub">BY LEMARK</span></a>' +
           '<p>Материалы для мебели и строительства: фасадные полотна, столешницы, HPL, кромка ABS и решения для строительных проектов.</p>' +
           '<a class="footer__phone" href="tel:' + phoneHref + '">' + phone + '</a>' +
           '<a class="footer__mail" href="mailto:' + email + '">' + email + '</a>' +
@@ -254,10 +254,10 @@
           '<p class="footer__title">Компания</p>' +
           '<div class="footer__links">' +
             '<a href="about.html">О компании</a>' +
-            '<a href="about.html">Сертификаты</a>' +
+            '<a href="about.html#certificates">Сертификаты</a>' +
             '<a href="blog.html">Блог</a>' +
             '<a href="contacts.html">Контакты</a>' +
-            '<a href="contacts.html">Вакансии</a>' +
+            '<a href="about.html#vacancies">Вакансии</a>' +
           '</div>' +
         '</div>' +
         '<div>' +
@@ -265,7 +265,7 @@
           '<div class="footer__links">' +
             '<a href="cabinet.html">Кабинет клиента</a>' +
             '<a href="contacts.html">Филиалы</a>' +
-            '<a href="contacts.html">Доставка и оплата</a>' +
+            '<a href="delivery.html">Доставка и оплата</a>' +
             '<a href="contacts.html">Обратная связь</a>' +
           '</div>' +
         '</div>' +
