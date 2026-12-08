@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Фасадные полотна МДФ — каталог MATERIA BY LEMARK</title>
+  <meta name="description" content="Каталог фасадных полотен МДФ: LINE, NEO, PANEL X, PETG и ASA. Фильтры по коллекции, поверхности, тиснению, декору, толщине и цвету.">
+  <meta name="theme-color" content="#f7f5f2">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/catalog.css">
+  <link rel="stylesheet" href="assets/css/product.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <div class="page-head__top">
+          <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a><span>/</span>
+            <a href="catalog.html">Каталог</a><span>/</span>
+            <span>Для мебели</span>
+          </nav>
+          <span class="mono" style="color:var(--muted)">Обновлено · декабрь 2026</span>
+        </div>
+        <div class="page-head__grid">
+          <div>
+            <span class="eyebrow eyebrow--accent">Для мебели · Фасадные полотна</span>
+            <h1 class="page-head__title" style="margin-top:18px">Фасадные полотна <em>МДФ</em></h1>
+          </div>
+          <div class="page-head__side">
+            <p>Пять коллекций с разным характером поверхности: от бархатного супермата и синхронного дерева до крупноформатного камня и глянца. Кромка ABS подбирается в тон каждому декору.</p>
+            <span class="mono">150+ декоров · формат 2800 × 1220 мм</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="catalog-layout container">
+      <aside class="catalog-sidebar" id="catalogSidebar" aria-label="Фильтры каталога">
+        <div class="filters-mobile-head">
+          <strong>Фильтры</strong>
+          <button type="button" data-close-filters aria-label="Закрыть фильтры">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="sidebar-head">
+          <strong>Фильтры</strong>
+          <button type="button" id="resetFiltersTop">Сбросить</button>
+        </div>
+        <div id="filterGroups"></div>
+        <button class="btn btn--block filters-apply" type="button" data-close-filters style="margin-top:20px">Показать декоры</button>
+        <div class="sidebar-note">
+          <strong>Нужен образец?</strong>
+          <p>Пришлём физические образцы декора и кромки в ваш город.</p>
+          <a href="contacts.html">Заказать образцы</a>
+        </div>
+      </aside>
+
+      <div class="catalog-content">
+        <div class="chip-row" id="collectionQuick" style="margin-bottom:22px"></div>
+
+        <div class="catalog-toolbar">
+          <div class="catalog-count" id="catalogCount">Загрузка…</div>
+          <div class="catalog-toolbar__right">
+            <button class="btn btn--outline btn--sm filters-open" type="button" data-open-filters>
+              Фильтры
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+            </button>
+            <div class="sort-wrap">
+              <label class="sr-only" for="sortSelect">Сортировка</label>
+              <select id="sortSelect">
+                <option value="default">По популярности</option>
+                <option value="name">По названию</option>
+                <option value="code">По коду</option>
+                <option value="thickness">По толщине</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="active-chips" id="activeChips"></div>
+        <div class="products" id="products"></div>
+        <div class="catalog-more">
+          <button class="btn btn--outline" type="button" id="loadMore">Показать ещё декоры</button>
+        </div>
+
+        <section class="catalog-aside-cta" id="construction">
+          <div>
+            <span class="eyebrow">Второе направление</span>
+            <h2 class="h3" style="margin-top:12px">Материалы для строительства</h2>
+            <p>ГСП, СМЛ / HPL, профиль и фурнитура — со склада и под заказ. Пришлём прайс и технические листы.</p>
+          </div>
+          <button class="btn" type="button" data-open-quote>Запросить прайс
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M9 5h10v10"/></svg>
+          </button>
+        </section>
+      </div>
+    </div>
+
+    <div class="filters-backdrop" id="filtersBackdrop"></div>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+  <div id="mobileNavMount"></div>
+  <div id="overlayMount"></div>
+
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/catalog.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Декор — MATERIA BY LEMARK</title>
+  <meta name="description" content="Карточка фасадного полотна MATERIA: характеристики, поверхность, кромка ABS в тон, похожие декоры и запрос цены.">
+  <meta name="theme-color" content="#f7f5f2">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/catalog.css">
+  <link rel="stylesheet" href="assets/css/product.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main id="main" class="product-main">
+    <div class="container product-head">
+      <div class="product-head__row">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Главная</a><span>/</span>
+          <a href="catalog.html">Каталог</a><span>/</span>
+          <a href="catalog.html" id="crumbCollection">Коллекция</a><span>/</span>
+          <span id="crumbName">Декор</span>
+        </nav>
+        <a class="product-head__back" href="catalog.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          Все декоры
+        </a>
+      </div>
+    </div>
+
+    <div class="container product-layout">
+      <div class="product-gallery">
+        <div class="gallery-main" id="galleryMain" role="button" tabindex="0" aria-label="Открыть изображение на весь экран">
+          <img id="galleryMainImg" src="assets/img/decors/belyj.jpg" alt="Декор">
+          <span class="gallery-main__tag" id="galleryTag">Поверхность</span>
+          <span class="gallery-main__zoom">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8M11 8v6M8 11h6"/></svg>
+          </span>
+        </div>
+        <div class="gallery-thumbs" id="galleryThumbs"></div>
+      </div>
+
+      <div class="product-info">
+        <span class="product-info__collection"><i></i><span id="productCollection">Коллекция</span></span>
+        <h1 class="product-info__title" id="productTitle">Название декора</h1>
+        <div class="product-info__code">
+          <span id="productCode">Код декора</span>
+          <span id="productCategory">Фасадные полотна МДФ</span>
+        </div>
+        <p class="product-info__desc" id="productDesc"></p>
+
+        <dl class="product-specs" id="productSpecs"></dl>
+        <div class="product-features" id="productFeatures"></div>
+
+        <div class="product-buy">
+          <div class="product-buy__price">
+            <strong>Цена по запросу</strong>
+            <span>за лист 2800 × 1220 мм</span>
+          </div>
+          <div class="product-buy__actions">
+            <button class="btn btn--accent" type="button" data-quote-id="" id="productQuote">Запросить цену
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M9 5h10v10"/></svg>
+            </button>
+          </div>
+          <p class="product-buy__note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            Кромка ABS в тон и защитная плёнка — по запросу
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container product-tabs">
+      <div class="tabs-nav" role="tablist" aria-label="Информация о декоре">
+        <button class="is-active" type="button" role="tab" data-tab="desc" aria-selected="true">Описание</button>
+        <button type="button" role="tab" data-tab="specs" aria-selected="false">Характеристики</button>
+        <button type="button" role="tab" data-tab="apps" aria-selected="false">Применение</button>
+        <button type="button" role="tab" data-tab="edge" aria-selected="false">Кромка ABS</button>
+        <button type="button" role="tab" data-tab="docs" aria-selected="false">Документы</button>
+      </div>
+
+      <div class="tab-panel is-active" data-panel="desc">
+        <div class="tab-panel__grid">
+          <div class="rich" id="tabDesc"></div>
+          <figure class="tab-media">
+            <img src="assets/img/interiors/hero-02.jpg" alt="Декор в интерьере" loading="lazy">
+            <figcaption>Декор в интерьере · визуализация коллекции</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="specs">
+        <div class="tab-panel__grid">
+          <div>
+            <h2 class="h3">Технические характеристики</h2>
+            <table class="spec-table" style="margin-top:24px">
+              <tbody id="tabSpecs"></tbody>
+            </table>
+          </div>
+          <div class="rich">
+            <h3 class="h4">Что важно знать</h3>
+            <p>Полотно поставляется в защитной плёнке. Перед раскроем дайте материалу акклиматизироваться в помещении не менее 24 часов. Направление текстуры указано на торце упаковки.</p>
+            <ul>
+              <li>Рекомендуемая температура монтажа — от +18 °C</li>
+              <li>Влажность воздуха — 40–60 %</li>
+              <li>Кромка ABS подбирается по коду декора</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="apps">
+        <div class="tab-panel__grid">
+          <div>
+            <h2 class="h3">Где применяется</h2>
+            <p class="text-muted" style="margin-top:14px;font-size:14px;line-height:1.7">Декор подходит для корпусной мебели, встроенных шкафов, кухонных фасадов и облицовочных панелей. Для зон с высокой нагрузкой рекомендуем покрытия ASA и PETG.</p>
+          </div>
+          <div class="tab-apps" style="margin-top:0">
+            <div class="tab-app"><b>01</b><strong>Кухни</strong><span>Фасады, острова, столешницы и фартуки.</span></div>
+            <div class="tab-app"><b>02</b><strong>Шкафы</strong><span>Встроенная мебель, гардеробные, прихожие.</span></div>
+            <div class="tab-app"><b>03</b><strong>Общественные</strong><span>Ресепшены, шоурумы, офисные зоны.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="edge">
+        <div class="tab-panel__grid">
+          <div>
+            <h2 class="h3">Кромка в тон декора</h2>
+            <p class="text-muted" style="margin-top:14px;font-size:14px;line-height:1.7">Цвет и фактура кромки ABS подбираются под коллекцию. Рисунок продолжается на торце, поэтому фасад читается как цельная поверхность.</p>
+            <div class="edge-card" style="margin-top:24px">
+              <div class="edge-card__media"><img id="edgeImg" src="assets/img/decors/belyj.jpg" alt="Кромка ABS в тон декора"></div>
+              <div class="edge-card__body">
+                <span class="mono">Сопутствующий материал</span>
+                <strong id="edgeName">Кромка ABS</strong>
+                <p id="edgeDesc">22 × 1 мм · цвет и фактура в тон декору</p>
+                <button class="link-arrow" type="button" data-open-quote style="border:0;background:none;padding:0;cursor:pointer">Запросить кромку
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M9 5h10v10"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <figure class="tab-media">
+            <img src="assets/img/film/film-04.jpg" alt="Линия кромления ABS" loading="lazy">
+            <figcaption>Собственная линия кромления · кромка 0,4–2 мм</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="docs">
+        <div class="tab-panel__grid">
+          <div>
+            <h2 class="h3">Документы и образцы</h2>
+            <p class="text-muted" style="margin-top:14px;font-size:14px;line-height:1.7">Технические листы и сертификаты предоставляем по запросу. Физические образцы декора и кромки отправляем в любой город присутствия.</p>
+            <div class="doc-list">
+              <button class="doc-row" type="button" data-doc="Технический лист коллекции">
+                <span class="doc-row__icon">PDF</span>
+                <span><strong>Технический лист коллекции</strong><span>PDF · 1,2 МБ</span></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+              </button>
+              <button class="doc-row" type="button" data-doc="Сертификат соответствия">
+                <span class="doc-row__icon">PDF</span>
+                <span><strong>Сертификат соответствия</strong><span>PDF · 640 КБ</span></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+              </button>
+              <button class="doc-row" type="button" data-doc="Инструкция по уходу">
+                <span class="doc-row__icon">PDF</span>
+                <span><strong>Инструкция по уходу</strong><span>PDF · 320 КБ</span></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="rich">
+            <h3 class="h4">Заказать образцы</h3>
+            <p>Пришлём набор из трёх декоров и соответствующих кромок. Укажите адрес — доставим транспортной компанией.</p>
+            <button class="btn btn--outline" type="button" data-open-quote style="margin-top:20px">Заказать образцы</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="product-process">
+      <div class="container product-process__inner">
+        <div>
+          <span class="eyebrow">Обработка по чертежу</span>
+          <h2 class="h3">Декор уже выбран. Осталось раскроить</h2>
+          <p>Распил, присадка и кромление на одной площадке. Загрузите чертёж — инженер проверит припуски и предложит карту раскроя.</p>
+        </div>
+        <a class="btn" href="services.html#drawing">Отправить чертёж
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M9 5h10v10"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="related">
+      <div class="container">
+        <div class="related__head">
+          <div>
+            <span class="eyebrow">Похожие декоры</span>
+            <h2 class="h2">Из этой же коллекции</h2>
+          </div>
+          <a class="link-arrow" href="catalog.html" id="relatedAll">Вся коллекция
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M9 5h10v10"/></svg>
+          </a>
+        </div>
+        <div class="related__grid" id="relatedGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+  <div id="mobileNavMount"></div>
+  <div id="overlayMount"></div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+    <button class="lightbox__close" type="button" id="lightboxClose" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <img id="lightboxImg" alt="">
+    <span class="lightbox__caption" id="lightboxCaption"></span>
+  </div>
+
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/product.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабинет клиента — MATERIA BY LEMARK</title>
+  <meta name="description" content="Кабинет клиента MATERIA: история заказов, спецификации, документы и статусы производства.">
+  <meta name="theme-color" content="#f7f5f2">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/catalog.css">
+  <link rel="stylesheet" href="assets/css/product.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main id="main">
+    <div class="cabinet">
+      <div class="cabinet__media">
+        <img src="assets/img/interiors/hero-04.jpg" alt="Интерьер с фасадами MATERIA" fetchpriority="high">
+        <div class="cabinet__quote">
+          <span class="eyebrow">Кабинет клиента</span>
+          <p>Все заказы, спецификации и документы — в одном месте.</p>
+        </div>
+      </div>
+      <div class="cabinet__body">
+        <div class="cabinet__form">
+          <span class="eyebrow">Вход</span>
+          <h1 class="h2" style="margin-top:16px">Кабинет клиента</h1>
+          <p>История заказов, статусы производства, счета и технические листы. Доступ — для партнёров и постоянных клиентов.</p>
+          <form data-cabinet-form novalidate>
+            <div class="field">
+              <label for="cabEmail">E-mail</label>
+              <input id="cabEmail" name="email" type="email" placeholder="name@company.ru" required>
+            </div>
+            <div class="field">
+              <label for="cabPass">Пароль</label>
+              <input id="cabPass" name="password" type="password" placeholder="••••••••" required>
+            </div>
+            <button class="btn btn--accent btn--block" type="submit">Войти
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M9 5h10v10"/></svg>
+            </button>
+          </form>
+          <div class="cabinet__form-foot">
+            <a href="contacts.html">Получить доступ</a>
+            <a href="contacts.html">Забыли пароль?</a>
+          </div>
+          <div class="cabinet__note">Демонстрационный вход: введите любые данные, чтобы посмотреть интерфейс. Реальная авторизация подключается к CRM.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+  <div id="mobileNavMount"></div>
+  <div id="overlayMount"></div>
+
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/pages.js" defer></script>
+</body>
+</html>
