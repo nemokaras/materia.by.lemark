@@ -32,6 +32,9 @@
 }
 .hero__heading { max-width: 15.5ch; }
 .hero__heading .h-display { font-size: clamp(2.6rem, 5.4vw, 6.5rem); }
+/* Длинный заголовок первого экрана: меньше кегль и набор на всю ширину колонки */
+.hero__heading.hero__heading--long { max-width: none; }
+.hero__heading.hero__heading--long .h-display { font-size: clamp(2.2rem, 4.2vw, 4.2rem); }
 .hero__heading em {
   font-style: normal;
   color: var(--accent);
