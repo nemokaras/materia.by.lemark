@@ -353,6 +353,18 @@
     $$('.reveal, .reveal-img').forEach(function (el) { el.classList.add('is-in'); });
   }
 
+  /* Fallback: страховка, чтобы блоки с reveal-анимацией появлялись в зоне видимости */
+  var checkReveals = function () {
+    $$('.reveal, .reveal-img').forEach(function (el) {
+      if (el.classList.contains('is-in')) return;
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('is-in');
+    });
+  };
+  window.addEventListener('scroll', checkReveals, { passive: true });
+  window.addEventListener('resize', checkReveals, { passive: true });
+  checkReveals();
+
   /* ---------- Параллакс hero ---------- */
 
   var heroImg = $('.hero__media img');
