@@ -1,0 +1,106 @@
+/* ==========================================================================
+   MATERIA — тёмная тема
+   Подключается последней: переопределяет токены и «стеклянные» подложки.
+   ========================================================================== */
+
+html[data-theme="dark"] {
+  --bg: #121110;
+  --bg-2: #191715;
+  --paper: #1d1b18;
+  --ink: #f4f1eb;
+  --ink-2: #e0dbd2;
+  --muted: #a79f93;
+  --muted-2: #807869;
+  --line: #322d27;
+  --line-2: #26221d;
+  --accent: #c25b69;
+  --accent-2: #d4757f;
+  --accent-3: #e39aa3;
+  --accent-soft: #2b1b1d;
+  /* «Тёмные» блоки (футер, контактная панель) делаем глубже фона, чтобы читались */
+  --dark: #0b0a09;
+  --dark-2: #14120f;
+  --shadow: 0 24px 80px rgba(0, 0, 0, .55);
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body { background: var(--bg); color: var(--ink); }
+
+/* Шапка */
+html[data-theme="dark"] .header-bar { background: rgba(18, 17, 16, .9); }
+html[data-theme="dark"] .site-header.is-scrolled .header-bar { background: rgba(18, 17, 16, .96); }
+
+/* Светлые «стеклянные» плашки на фото */
+html[data-theme="dark"] .hero__tag,
+html[data-theme="dark"] .pcard__badge,
+html[data-theme="dark"] .pcard__fav,
+html[data-theme="dark"] .post-card__tag,
+html[data-theme="dark"] .contact-map__label,
+html[data-theme="dark"] .gallery-main__tag {
+  background: rgba(24, 22, 20, .86);
+  color: var(--ink);
+}
+
+/* Полупрозрачные светлые панели */
+html[data-theme="dark"] .service-row:hover,
+html[data-theme="dark"] .value-card,
+html[data-theme="dark"] .about-doc:hover,
+html[data-theme="dark"] .branch:hover,
+html[data-theme="dark"] .cabinet__note,
+html[data-theme="dark"] .tab-app,
+html[data-theme="dark"] .doc-row:hover,
+html[data-theme="dark"] .channel-card,
+html[data-theme="dark"] .modal__product { background: rgba(255, 255, 255, .045); }
+
+/* Чекбоксы фильтров каталога */
+html[data-theme="dark"] .opt__box { background: var(--bg-2); border-color: var(--line); }
+html[data-theme="dark"] .opt input:checked + .opt__box { background: var(--accent); border-color: var(--accent); }
+html[data-theme="dark"] .opt input:checked + .opt__box::after { border-color: #fff; }
+
+html[data-theme="dark"] .field > input:focus,
+html[data-theme="dark"] .field > select:focus,
+html[data-theme="dark"] .field > textarea:focus { background: var(--bg-2); }
+html[data-theme="dark"] .field > input:hover,
+html[data-theme="dark"] .field > select:hover,
+html[data-theme="dark"] .field > textarea:hover { border-color: var(--muted-2); }
+html[data-theme="dark"] .check__box { background: var(--bg-2); border-color: var(--line); }
+html[data-theme="dark"] .pcard__fav:hover { background: var(--paper); }
+
+/* Заглушки изображений (бежевые SVG) — инвертируем под тёмный фон */
+html[data-theme="dark"] img[src*="placeholders/"] {
+  filter: invert(1) hue-rotate(180deg) brightness(.84) contrast(.94);
+}
+
+/* Карта в контактах: светлую подложку переводим в тёмную */
+html[data-theme="dark"] .contact-map iframe {
+  filter: grayscale(1) invert(.92) contrast(.88) brightness(.95);
+}
+
+/* Кнопки: основной фон становится светлым, текст — тёмным */
+html[data-theme="dark"] .btn { --btn-fg: #14120f; }
+html[data-theme="dark"] .btn--light { --btn-bg: #f4f1eb; --btn-bd: #f4f1eb; --btn-fg: #14120f; }
+html[data-theme="dark"] .btn--accent { --btn-fg: #fff; }
+html[data-theme="dark"] .btn--outline-light { --btn-fg: #fff; }
+html[data-theme="dark"] .btn--outline,
+html[data-theme="dark"] .btn--ghost { --btn-fg: var(--ink); }
+html[data-theme="dark"] .btn--outline::after { background: var(--accent); }
+html[data-theme="dark"] .btn--outline:hover { color: #fff; border-color: var(--accent); }
+html[data-theme="dark"] .btn--outline-light::after { background: rgba(255, 255, 255, .14); }
+html[data-theme="dark"] .btn--light::after { background: var(--accent); }
+html[data-theme="dark"] .btn--light:hover { color: #fff; border-color: var(--accent); }
+html[data-theme="dark"] .btn--ghost:hover { color: var(--accent); }
+html[data-theme="dark"] .btn:hover { color: #fff; }
+
+/* Активные элементы с фоном var(--ink) */
+html[data-theme="dark"] .chip-btn.is-active,
+html[data-theme="dark"] .blog-filter.is-active,
+html[data-theme="dark"] .collections__arrow:hover,
+html[data-theme="dark"] .toast,
+html[data-theme="dark"] .skip-link { color: var(--bg); }
+
+/* Переключатель темы */
+.theme-toggle { padding: 0 10px; }
+.theme-toggle__icon { display: inline-flex; }
+.theme-toggle__icon--sun { display: none; }
+html[data-theme="dark"] .theme-toggle__icon--sun { display: inline-flex; }
+html[data-theme="dark"] .theme-toggle__icon--moon { display: none; }

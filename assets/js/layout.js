@@ -15,6 +15,8 @@
     chevron: '<svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M9 5h10v10"/></svg>',
     arrowLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.2 8.2 0 1 0 20 14.5z"/></svg>',
     download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>',
     phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 3h3l2 5-2.2 1.5a12 12 0 0 0 4.7 4.7L16 12l5 2v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 5 5.2 2 2 0 0 1 7 3z"/></svg>',
     mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>',
@@ -129,6 +131,10 @@
         '</nav>' +
         '<div class="header-actions">' +
           '<button class="icon-btn" type="button" data-open-search aria-label="Поиск по каталогу">' + ICON.search + '<span class="icon-btn__label">Поиск</span></button>' +
+          '<button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Включить тёмную тему" aria-pressed="false" title="Тёмная тема">' +
+            '<span class="theme-toggle__icon theme-toggle__icon--moon">' + ICON.moon + '</span>' +
+            '<span class="theme-toggle__icon theme-toggle__icon--sun">' + ICON.sun + '</span>' +
+          '</button>' +
           '<a class="icon-btn" href="cabinet.html" aria-label="Кабинет клиента">' + ICON.user + '<span class="icon-btn__label">Кабинет</span></a>' +
           '<button class="burger" type="button" data-open-mobile aria-label="Открыть меню"><span></span><span></span><span></span></button>' +
         '</div>' +
@@ -289,4 +295,30 @@
   mount('mobileNavMount', mobile);
   mount('overlayMount', overlays);
   mount('siteFooter', footer);
+
+  /* Переключение светлой и тёмной темы */
+  (function () {
+    var root = document.documentElement;
+    var btn = document.querySelector('[data-theme-toggle]');
+    if (!btn) return;
+
+    function isDark() { return root.getAttribute('data-theme') === 'dark'; }
+
+    function sync() {
+      var dark = isDark();
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      btn.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+      btn.setAttribute('title', dark ? 'Светлая тема' : 'Тёмная тема');
+    }
+
+    btn.addEventListener('click', function () {
+      var next = !isDark();
+      if (next) root.setAttribute('data-theme', 'dark');
+      else root.removeAttribute('data-theme');
+      try { localStorage.setItem('materia_theme', next ? 'dark' : 'light'); } catch (err) {}
+      sync();
+    });
+
+    sync();
+  })();
 })();
